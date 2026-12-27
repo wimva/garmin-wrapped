@@ -114,10 +114,13 @@ class Year:
         self.prof = prof
         clock = adapt.Clock(prof.get('timezone'), prof.get('utc_offset_hours'))
         self.imperial = str(prof.get('units', 'metric')).lower().startswith('imp')
-        today = dt.date.today()
-        self.year = int(prof.get('year', today.year))
+        today = clock.to_local(dt.datetime.now(dt.timezone.utc)).date()
+        # This is the '26 kit; retain support for an explicitly selected year.
+        self.year = int(prof.get('year') or 2026)
         self.start = dt.date(self.year, 1, 1)
-        self.end = d(prof['end_date']) if prof.get('end_date') else min(today, dt.date(self.year, 12, 31))
+        self.end = min(today, dt.date(self.year, 12, 31))
+        if prof.get('end_date'):
+            self.end = min(self.end, d(prof['end_date']))
         self.name = (prof.get('first_name') or '').strip()
 
         acts = []

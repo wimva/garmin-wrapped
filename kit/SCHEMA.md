@@ -26,7 +26,7 @@ raw/routes/<activity_id>.json     GPS polyline of one activity, only when comput
 Keep `raw/` in the sandbox; never hand it to the user.
 
 Dates are local dates `YYYY-MM-DD`. Times are local ISO `YYYY-MM-DDTHH:MM:SS`. Distances are in metres,
-durations in seconds. Only include data from **1 January of the year until today**.
+durations in seconds. For Wrapped ’26, only include dated data from **1 January 2026 through the earlier of today in the athlete’s local time zone or 31 December 2026, inclusive**. Set `year: 2026` and `end_date` (the resolved cutoff, YYYY-MM-DD) in `profile.json`. The planner also caps the cutoff at the last day of the selected year and today.
 
 ```
 data/

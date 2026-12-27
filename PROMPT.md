@@ -6,7 +6,7 @@ switched on and code execution (file creation) enabled.
 ---
 
 Make my **Garmin Wrapped '26**: a 10-slide Instagram/TikTok carousel of my Garmin data from 1 January 2026
-until today, in the style of Spotify Wrapped. Use the Garmin School kit so it looks exactly right.
+through the earlier of today in my local time zone or 31 December 2026, inclusive, in the style of Spotify Wrapped. Use the Garmin School kit so it looks exactly right.
 
 **Step 0 — Ask me first, in one short message, then wait for my answer:**
 1. Stills (10 PNG images) or animated (10 short MP4 videos with a moving background that loop seamlessly,
@@ -25,8 +25,8 @@ Install what is missing: `pip install pillow imageio-ffmpeg`. Then run `python k
 If I chose animated and it says `VIDEO: NOT POSSIBLE`, fix that now exactly as it says (it may mean uploading one
 file); don't continue until `--check` says `VIDEO: OK`.
 
-**Step 2 — Fetch my data with my Garmin tools** (Jan 1 → today):
-- all activities (page through the activity list until you pass 1 January, whatever paging the tool uses)
+**Step 2 — Fetch my data with my Garmin tools** (1 January 2026 through the earlier of today in my local time zone or 31 December 2026, inclusive). Use these same bounds for all dated queries:
+- all activities (page through the activity list until you pass 1 January 2026, whatever paging the tool uses; exclude activities outside the report dates)
 - daily summaries (steps, floors, resting heart rate, intensity minutes, active calories)
 - sleep for every night (sleep tools usually give 31 nights per call)
 - VO2 max history, HRV history, fitness age, and my profile (first name, timezone, units)
@@ -34,6 +34,7 @@ file); don't continue until `--check` says `VIDEO: OK`.
 After each tool call, save what it returned **with code** to `raw/` — `raw/activities/`, `raw/daily/`,
 `raw/sleep/`, `raw/vo2max/`, `raw/hrv/` (one JSON file per call or page) and `raw/profile.json`. Keep the field
 names exactly as the tool gave them; you may leave out fields `kit/SCHEMA.md` doesn't need (names, devices, notes).
+Before running the adapter, add `year: 2026` and the resolved inclusive cutoff as `end_date` (ISO YYYY-MM-DD) to `raw/profile.json`, preserving the other profile fields. Never include dated data from 2027.
 Then run `python kit/adapt.py raw data`: it converts any Garmin connector's format (camelCase Garmin Connect fields
 or snake_case connector fields, epoch or ISO times, any paging) into the kit's format and drops everything else.
 Never invent or estimate a number: if a tool fails or data is missing, leave that part out.
